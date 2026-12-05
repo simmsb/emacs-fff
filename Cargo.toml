@@ -8,7 +8,9 @@ crate-type = ["cdylib"]
 
 [dependencies]
 emacs = { version = "0.23.0", features = ["emacs-28"] }
-fff-search = { version = "0.11.0", features = ["mimalloc", "zlob"] }
+fff-search = { version = "0.11.0", features = ["mimalloc"] }
+# fff wants "9.0.0-rc.4" which resolves to 9.0.0 by default, but the api changed between rc.8 and rc.9
+notify = { version = "=9.0.0-rc.8" }
 mimalloc = { version = "0.1.52", features = [] }
 
 [profile.release]
